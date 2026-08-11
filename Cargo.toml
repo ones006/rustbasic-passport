@@ -1,6 +1,6 @@
 [package]
 name = "rustbasic-passport"
-version = "0.0.1"
+version = "0.1.0"
 edition = "2024"
 license = "MIT"
 description = "OAuth2 server and personal access tokens for Rust applications, a port of laravel/passport for the RustBasic ecosystem."
