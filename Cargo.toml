@@ -1,0 +1,62 @@
+[package]
+name = "rustbasic-passport"
+version = "0.0.1"
+edition = "2024"
+license = "MIT"
+description = "OAuth2 server and personal access tokens for Rust applications, a port of laravel/passport for the RustBasic ecosystem."
+keywords = ["oauth2", "oauth", "passport", "jwt", "authentication"]
+categories = ["authentication", "web-programming"]
+readme = "README.md"
+
+[dependencies]
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+jsonwebtoken = { version = "9", features = ["pem"] }
+rsa = "0.9"
+sha2 = "0.10"
+base64 = "0.22"
+subtle = "2"
+uuid = { version = "1", features = ["v4"] }
+rand = "0.8"
+
+[dependencies.axum]
+version = "0.8"
+features = ["form"]
+optional = true
+
+[dependencies.clap]
+version = "4"
+features = ["derive"]
+optional = true
+
+[dependencies.loco-rs]
+version = "0.16"
+default-features = false
+optional = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+
+[features]
+default = ["cli"]
+cli = ["dep:clap"]
+axum = ["dep:axum"]
+loco = ["dep:loco-rs", "axum"]
+loco-testing = ["loco", "loco-rs/testing"]
+
+[[bin]]
+name = "rustbasic-passport"
+path = "src/bin/rustbasic-passport.rs"
+required-features = ["cli"]
+
+[[example]]
+name = "in_memory"
+path = "examples/in_memory.rs"
+
+[[example]]
+name = "axum_server"
+path = "examples/axum_server.rs"
+required-features = ["axum"]
